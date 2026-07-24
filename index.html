@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Interactive Present Simple and Present Continuous homework from ZAMI Educational Center">
+  <meta name="theme-color" content="#111112">
+  <title>ZAMI — Present Simple vs Present Continuous</title>
+  <style>
+    :root{--ink:#171718;--muted:#6d6963;--paper:#f4eee4;--card:#fffdf8;--line:#ded5c8;--gold:#a77d47;--gold-dark:#725025;--good:#236b49;--good-bg:#e9f5ee;--bad:#9d392f;--bad-bg:#faece9;--shadow:0 14px 38px rgba(32,27,20,.08);--radius:18px}
+    *{box-sizing:border-box;min-width:0}
+    html{width:100%;max-width:100%;scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+    body{width:100%;max-width:100%;margin:0;overflow-x:hidden;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}
+    button,input,select,textarea{font:inherit} button,select{cursor:pointer}
+    :focus-visible{outline:3px solid rgba(167,125,71,.38);outline-offset:2px}
+    .hero{display:block;width:100%;max-width:100%;overflow:hidden;color:#fff;background:linear-gradient(125deg,rgba(0,0,0,.9),rgba(31,31,34,.82)),repeating-linear-gradient(92deg,#0b0b0c 0,#19191b 3px,#0e0e10 7px)}
+    .hero-inner{width:100%;max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 34px}
+    .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font:400 2.25rem/1 "Bodoni 72","Bodoni MT",Didot,Georgia,serif;letter-spacing:.1em}
+    .brand-note{display:none;color:rgba(255,255,255,.56);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow{margin:52px 0 11px;color:#d8ba91;font-size:.69rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1{max-width:680px;margin:0;font:400 2.75rem/.94 "Bodoni 72","Bodoni MT",Didot,Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+    .hero-copy{max-width:610px;margin:18px 0 0;color:rgba(255,255,255,.68);font-size:.94rem}
+    .page{width:100%;max-width:1120px;margin:0 auto;padding:14px 12px calc(72px + env(safe-area-inset-bottom))}
+    .sidebar{width:100%}
+    .progress-card,.identity-card,.exercise,.final-card{width:100%;max-width:100%;border:1px solid rgba(35,29,21,.07);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .progress-card{padding:16px;background:rgba(255,253,248,.96)}
+    .progress-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;font-size:.87rem;font-weight:800}
+    .progress-track{height:7px;overflow:hidden;border-radius:999px;background:#e8e0d5}.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold-dark),#c99d65);transition:width .25s}
+    .progress-caption{margin:9px 0 0;color:var(--muted);font-size:.77rem}
+    .section-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:15px 0 0}
+    .section-nav a{display:grid;place-items:center;min-height:44px;border:1px solid #ded3c5;border-radius:12px;color:#5b554d;background:#fff;text-decoration:none;font-size:.78rem;font-weight:750}
+    .section-nav a:hover{border-color:var(--gold);color:var(--gold-dark)}
+    .side-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+    .content{width:100%;margin-top:14px}
+    .identity-card{display:grid;gap:14px;padding:18px;background:var(--card);margin-bottom:14px}
+    .field-label{display:grid;gap:7px;color:var(--muted);font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+    .text-field,.answer-input,select,textarea{width:100%;max-width:100%;border:1px solid #cec4b7;border-radius:12px;color:var(--ink);background:#fff;font-size:16px;transition:border-color .18s,box-shadow .18s}
+    .text-field,.answer-input,select{min-height:50px;padding:10px 12px}.text-field:focus,.answer-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(167,125,71,.1);outline:0}
+    .exercise{scroll-margin-top:10px;margin-bottom:14px;padding:18px 14px;background:var(--card)}
+    .exercise-head{display:grid;grid-template-columns:42px 1fr;gap:11px;align-items:start;margin-bottom:16px}
+    .exercise-number{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ceb998;border-radius:50%;color:var(--gold-dark);font:400 1.3rem/1 "Bodoni 72",Georgia,serif}
+    .exercise h2{margin:0 0 4px;font:400 1.65rem/1.08 "Bodoni 72","Bodoni MT",Didot,Georgia,serif;letter-spacing:-.015em;overflow-wrap:anywhere}
+    .instruction{margin:0;color:var(--muted);font-size:.85rem}
+    .lock-warning{display:flex;gap:9px;align-items:flex-start;margin:0 0 16px;padding:11px 12px;border:1px solid #e3c892;border-radius:12px;color:#71501e;background:#fff8e8;font-size:.76rem}
+    .lock-warning::before{content:"!";display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;color:#fff;background:var(--gold-dark);font-weight:850}
+    .question-list{display:grid;gap:11px;counter-reset:item}
+    .question{display:grid;grid-template-columns:28px 1fr;gap:9px;padding:13px 11px;border:1px solid #e4dcd1;border-radius:14px;background:#fff;transition:.18s}
+    .question::before{counter-increment:item;content:counter(item);display:grid;place-items:center;width:27px;height:27px;margin-top:1px;border-radius:50%;color:#6b655c;background:#f1ede6;font-size:.73rem;font-weight:800}
+    .question.correct{border-color:rgba(35,107,73,.42);background:var(--good-bg)}.question.incorrect{border-color:rgba(157,57,47,.4);background:var(--bad-bg)}
+    .prompt{margin:0 0 9px;font-size:.94rem;overflow-wrap:anywhere}.prompt em{color:var(--gold-dark)}
+    .choice-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+    .choice-row input{position:absolute;opacity:0;pointer-events:none}
+    .choice-row label{display:grid;place-items:center;min-height:46px;padding:8px 10px;border:1px solid #d2c8ba;border-radius:12px;color:#565149;background:#fff;font-size:.84rem;text-align:center;cursor:pointer}
+    .choice-row input:checked+label{border-color:var(--ink);color:#fff;background:var(--ink)}
+    .feedback{min-height:0;margin-top:7px;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}.correct .feedback{color:var(--good)}.incorrect .feedback{color:var(--bad)}
+    .exercise-actions{display:grid;gap:9px;margin-top:18px;padding-top:16px;border-top:1px solid #e6ded3}
+    .section-result{color:var(--muted);font-size:.82rem;font-weight:700}
+    .btn{width:100%;min-height:48px;padding:10px 15px;border:1px solid transparent;border-radius:999px;font-weight:800;font-size:.84rem}.btn-primary{color:#fff;background:var(--ink)}.btn-secondary{border-color:#cbc0b2;color:#514b43;background:transparent}.btn:disabled{opacity:.72;cursor:not-allowed}
+    .exercise.locked .answer,.exercise.locked .choice-row label{cursor:not-allowed}.exercise.locked .check-section{color:var(--good);border-color:rgba(35,107,73,.32);background:var(--good-bg)}
+    .writing-guide{display:grid;gap:10px;margin-bottom:14px}.guide-card{padding:13px;border-radius:13px;background:#f2ede5}.guide-card strong{display:block;margin-bottom:4px;font-size:.81rem}.guide-card p{margin:0;color:var(--muted);font-size:.77rem}
+    textarea{min-height:250px;padding:13px;resize:vertical;line-height:1.65}.counter-row{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--muted);font-size:.78rem}.counter-ok{color:var(--good);font-weight:800}
+    .teacher-review{display:none;padding:18px;border:1px solid rgba(35,107,73,.3);border-radius:14px;color:var(--good);background:var(--good-bg);font-size:.88rem}.teacher-review.show{display:block}.teacher-review strong{display:block;margin-bottom:5px}
+    .final-card{padding:22px 17px;color:#fff;background:var(--ink)}.final-card h2{margin:0 0 7px;font:400 2rem/1 "Bodoni 72",Georgia,serif}.final-card p{margin:0;color:rgba(255,255,255,.66);font-size:.88rem}.single-attempt{margin-top:15px!important;padding:12px 13px;border-left:3px solid #d4b689;color:rgba(255,255,255,.8)!important;background:rgba(255,255,255,.05)}.final-actions{margin-top:17px}.final-card .btn-primary{color:var(--ink);background:#fff}
+    .score-box{display:none;margin-top:18px;padding:17px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06)}.score-box.show{display:block}.score-value{font:400 3.3rem/1 "Bodoni 72",Georgia,serif;color:#e4c395}.score-label{margin-top:5px;color:rgba(255,255,255,.72);font-size:.83rem}
+    .toast{position:fixed;z-index:50;right:12px;bottom:max(12px,env(safe-area-inset-bottom));left:12px;padding:13px 15px;border-radius:12px;color:#fff;background:#242426;box-shadow:0 15px 45px rgba(0,0,0,.25);font-size:.84rem;opacity:0;transform:translateY(12px);pointer-events:none;transition:.22s}.toast.show{opacity:1;transform:translateY(0)}
+    .hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+    @media(min-width:680px){.hero-inner{padding:30px 24px 48px}.brand-note{display:block}.eyebrow{margin-top:68px}.page{padding:22px 20px 88px}.identity-card{grid-template-columns:1fr 1fr;padding:24px}.exercise{padding:28px}.exercise-actions{grid-template-columns:auto 1fr;align-items:center}.exercise-actions .btn{width:auto}.writing-guide{grid-template-columns:1fr 1fr}.side-actions{grid-template-columns:auto auto;justify-content:start}.side-actions .btn{width:auto}.section-nav{grid-template-columns:repeat(10,1fr)}}
+    @media(min-width:960px){h1{font-size:5.35rem}.hero-copy{font-size:1.02rem}.page{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start;padding-top:30px}.sidebar{position:sticky;top:16px}.content{margin-top:0}.section-nav{grid-template-columns:repeat(5,1fr)}.exercise h2{font-size:2.15rem}.toast{right:18px;left:auto;max-width:390px}}
+    .identity-card{display:block!important}.identity-card .field-label{max-width:680px}
+    .results-panel{display:none;margin-top:18px;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06)}.results-panel.show{display:block}.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}.result-stat{padding:12px;border-radius:12px;background:rgba(255,255,255,.07);text-align:center}.result-stat strong{display:block;color:#e4c395;font-size:1.4rem}.result-stat span{font-size:.75rem;color:rgba(255,255,255,.65)}.delivery-note{margin-top:13px!important;color:#e1c18d!important}.question.correct .answer-input{border-color:var(--good)}.question.incorrect .answer-input{border-color:var(--bad)}
+    @media(max-width:430px){.result-grid{grid-template-columns:1fr}.side-actions{grid-template-columns:1fr 1fr}.question{padding:12px 9px}.choice-row{grid-template-columns:1fr}.hero-inner{padding-left:16px;padding-right:16px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media print{body{background:#fff}.hero{color:#111;background:#fff;border-bottom:2px solid #111}.hero-copy,.eyebrow,.sidebar,.lock-warning,.exercise-actions,.final-actions,.toast{display:none!important}.page{display:block;padding:20px}.identity-card,.exercise,.final-card{box-shadow:none;break-inside:avoid}.final-card{color:#111;background:#fff}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row"><div class="brand">ZAMI</div><div class="brand-note">Educational Center · English</div></div>
+      <p class="eyebrow">Grammar homework</p>
+      <h1>Build the habit.<br>Notice the moment.</h1>
+      <p class="hero-copy">Practise Present Simple and Present Continuous. Exercises 1–9 are graded automatically; your writing will be reviewed personally by your teacher.</p>
+    </div>
+  </header>
+
+  <main class="page">
+    <aside class="sidebar" aria-label="Homework navigation">
+      <div class="progress-card">
+        <div class="progress-top"><span>Progress</span><span id="progressPercent">0%</span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-caption" id="progressCaption">0 of 92 answers completed</p>
+        <nav class="section-nav" id="sectionNav" aria-label="Exercise links"></nav>
+        <div class="side-actions"><button class="btn btn-secondary" type="button" id="saveBtn">Save</button><button class="btn btn-secondary" type="button" id="printBtn">Print</button></div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <form name="zami-present-simple-continuous" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="homeworkForm" novalidate>
+        <input type="hidden" name="form-name" value="zami-present-simple-continuous">
+        <input type="hidden" name="submission_type" id="submissionTypeField" value="final_submission">
+        <input type="hidden" name="score" id="scoreField" value="Not checked">
+        <input type="hidden" name="result_summary" id="summaryField" value="">
+        <input type="hidden" name="results_json" id="resultsField" value="">
+        <input type="hidden" name="graded_at" id="gradedAtField" value="">
+        <input type="hidden" name="correct_count" id="correctField" value="">
+        <input type="hidden" name="incorrect_count" id="incorrectField" value="">
+        <input type="hidden" name="final_score_percent" id="percentField" value="">
+        <input type="hidden" name="writing_status" value="Teacher review required — not included in automatic score">
+        <p class="hidden"><label>Do not fill this field: <input name="bot-field"></label></p>
+
+        <section class="identity-card" aria-label="Student details">
+          <label class="field-label">First and last name<input class="text-field" type="text" name="student_name" autocomplete="name" placeholder="For example: Aliya Sadykova"></label>
+        </section>
+
+        <div id="exerciseRoot"></div>
+
+        <section class="exercise" id="ex10">
+          <div class="exercise-head"><div class="exercise-number">10</div><div><h2>Write about your usual day and today</h2><p class="instruction">Write 8–10 sentences using both tenses. Your teacher will review this task personally.</p></div></div>
+          <div class="writing-guide">
+            <div class="guide-card"><strong>Your usual routine</strong><p>Write at least four Present Simple sentences about routines, habits or facts.</p></div>
+            <div class="guide-card"><strong>Now or today</strong><p>Write at least four Present Continuous sentences. Include at least two negatives and two questions in your full text.</p></div>
+          </div>
+          <div id="writingEditor"><label class="field-label" for="writingAnswer">Your text</label><textarea id="writingAnswer" name="ex10_writing" placeholder="I usually get up at… Today I am…"></textarea><div class="counter-row"><span id="sentenceCount">0 sentences</span><span id="wordCount">0 words</span></div></div>
+          <div class="teacher-review" id="writingReviewStatus"><strong>Submitted for teacher review</strong>This writing task is not automatically graded and is not included in the percentage score. Your teacher will read it and provide a separate assessment.</div>
+        </section>
+
+        <section class="final-card" aria-labelledby="finishTitle">
+          <h2 id="finishTitle">Ready to submit?</h2>
+          <p>Your percentage is based on 92 automatically graded answers. Writing is assessed separately.</p>
+          <p class="single-attempt"><strong>One attempt only.</strong> Submission permanently locks every answer.</p>
+          <div class="final-actions"><button class="btn btn-primary" type="submit" id="submitBtn">Submit homework</button></div>
+          <div class="results-panel" id="resultsPanel" aria-live="polite"><div class="score-value" id="scoreValue">0%</div><div class="score-label" id="scoreLabel">Your result will appear here.</div><div class="result-grid"><div class="result-stat"><strong id="correctCount">0</strong><span>Correct</span></div><div class="result-stat"><strong id="incorrectCount">0</strong><span>Incorrect</span></div><div class="result-stat"><strong>92</strong><span>Graded answers</span></div></div><p class="delivery-note" id="deliveryNote"></p></div>
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:20px;text-align:center">JavaScript must be enabled to complete and submit this homework.</p></noscript>
+
+  <script>
+(()=>{
+  "use strict";
+  const explain=(answer,rule)=>`${rule} Дұрыс жауап: «${answer}».`;
+  const input=(prompt,answer,alternatives,rule,must=[])=>({prompt,answer,alternatives,rule,must});
+  const choice=(prompt,answer,options,rule)=>({prompt,answer,alternatives:[],options,rule});
+  const exercises=[
+    {id:1,title:"Circle the correct form",instruction:"Choose the form that matches the meaning and the time expression.",kind:"choice",items:[
+      choice("My father usually ____ to work.","drives",["drives","is driving"],"«Usually» әдетті білдіреді, сондықтан Present Simple және үшінші жақтағы «drives» қолданылады."),
+      choice("Look! The children ____ in the rain.","are playing",["play","are playing"],"«Look!» дәл қазір болып жатқан әрекетті көрсетеді, сондықтан «are playing» қажет."),
+      choice("Aruzhan ____ English every evening.","studies",["studies","is studying"],"«Every evening» тұрақты әдетті білдіреді, сондықтан «studies» қолданылады."),
+      choice("I can’t talk now. I ____ dinner.","am having",["have","am having"],"«Now» қазіргі сәтті білдіреді, сондықтан «am having» қажет."),
+      choice("We ____ to school on Sundays.","don’t go",["don’t go","aren’t going"],"Жексенбі күндеріндегі тұрақты жағдай Present Simple арқылы «don’t go» түрінде беріледі."),
+      choice("My brother ____ a blue jacket today.","is wearing",["wears","is wearing"],"«Today» уақытша қазіргі жағдайды білдіреді, сондықтан «is wearing» қажет."),
+      choice("What time ____ every day?","do you get up",["do you get up","are you getting up"],"«Every day» әдетті білдіреді; сұрақ Present Simple-де «do you get up» болады."),
+      choice("Listen! Someone ____ at the door.","is knocking",["knocks","is knocking"],"«Listen!» дәл қазір болып жатқан әрекетті білдіреді, сондықтан «is knocking» қажет."),
+      choice("My parents ____ in the city centre.","work",["work","are working"],"Бұл тұрақты факт, сондықтан Present Simple-дегі «work» қолданылады."),
+      choice("This week, our teacher ____ us online.","is teaching",["teaches","is teaching"],"«This week» уақытша жағдайды білдіреді, сондықтан «is teaching» қажет."),
+      choice("I ____ this question.","don’t understand",["don’t understand","am not understanding"],"«Understand» күйді білдіретін етістік, әдетте Present Simple-де қолданылады: «don’t understand»."),
+      choice("They usually ____ at home, but today they ____ in a café.","eat / are eating",["eat / are eating","are eating / eat","eat / eat","are eating / are eating"],"«Usually» үшін «eat», ал «today» болып жатқан уақытша әрекет үшін «are eating» қолданылады.")
+    ]},
+    {id:2,title:"Complete with the Present Simple",instruction:"Use the correct positive, negative or question form of the verb in brackets.",kind:"input",items:[
+      input("Dana ____ to school by bus every day. (go)","goes",[],"Dana - үшінші жақ жекеше, сондықтан етістікке -es жалғанады."),
+      input("My friends ____ football after class. (play)","play",[],"Көпше бастауышпен етістік негізгі түрде «play» болады."),
+      input("He ____ coffee in the evening. (not drink)","doesn’t drink",["does not drink"],"Үшінші жақтағы болымсыз Present Simple: «doesn’t + негізгі етістік»."),
+      input("____ your mother ____ on Saturdays? (work)","Does; work",["does work","does your mother work"],"Үшінші жақтағы сұрақ «Does + subject + base verb» үлгісімен жасалады.",[["does"],["work"]]),
+      input("Where ____ your brother ____? (live)","does; live",["does live","where does your brother live"],"Үшінші жақтағы сұрақта «does» және негізгі «live» формасы қажет.",[["does"],["live"]]),
+      input("I usually ____ my homework after dinner. (do)","do",[],"«Usually» әдетті білдіреді; I бастауышымен «do» қолданылады."),
+      input("Our teacher ____ English and Turkish. (speak)","speaks",[],"Teacher - үшінші жақ жекеше, сондықтан «speaks» болады."),
+      input("We ____ TV in the morning. (not watch)","don’t watch",["do not watch"],"We бастауышымен болымсыз форма «don’t watch» болады."),
+      input("What time ____ the lesson ____? (start)","does; start",["does start","what time does the lesson start"],"Lesson - үшінші жақ жекеше; сұрақта «does» және негізгі «start» формасы қолданылады.",[["does"],["start"]]),
+      input("My little sister ____ her room every weekend. (clean)","cleans",[],"Sister - үшінші жақ жекеше, сондықтан «cleans» қажет.")
+    ]},
+    {id:3,title:"Complete with the Present Continuous",instruction:"Use am, is or are + the -ing form of the verb.",kind:"input",items:[
+      input("I ____ to music right now. (listen)","am listening",["I am listening","I’m listening"],"I бастауышымен «am + listening» қолданылады.",[["am listening"]]),
+      input("The baby ____. (sleep)","is sleeping",["The baby is sleeping"],"Baby - жекеше, сондықтан «is sleeping» қажет.",[["is sleeping"]]),
+      input("We ____ for the bus at the moment. (wait)","are waiting",["We are waiting","We’re waiting"],"We бастауышымен «are waiting» қолданылады.",[["are waiting"]]),
+      input("My father ____ dinner now. (cook)","is cooking",["My father is cooking"],"Father - жекеше; «now» үшін «is cooking» қажет.",[["is cooking"]]),
+      input("They ____ a film. (not watch)","aren’t watching",["are not watching","They aren’t watching","They are not watching"],"They бастауышымен болымсыз Present Continuous «aren’t watching» болады.",[["are not watching"]]),
+      input("____ she ____ a message? (write)","Is; writing",["is writing","is she writing"],"Жекеше бастауышпен сұрақ «Is + she + writing» болады.",[["is"],["writing"]]),
+      input("Why ____ you ____? (laugh)","are; laughing",["are laughing","why are you laughing"],"You бастауышымен сұрақта «are» және «laughing» қажет.",[["are"],["laughing"]]),
+      input("The students ____ an English exercise. (do)","are doing",["The students are doing"],"Students - көпше, сондықтан «are doing» қолданылады.",[["are doing"]]),
+      input("Look! The dog ____ in the garden. (run)","is running",["The dog is running"],"«Look!» қазіргі әрекетті білдіреді; run сөзінде соңғы дауыссыз қосарланып «running» болады.",[["is running"]]),
+      input("I ____ my new shoes today. (wear)","am wearing",["I am wearing","I’m wearing"],"«Today» уақытша жағдайды білдіреді; I бастауышымен «am wearing» қажет.",[["am wearing"]])
+    ]},
+    {id:4,title:"Choose the correct tense and complete",instruction:"Use Present Simple or Present Continuous. Pay attention to the signal words.",kind:"input",items:[
+      input("Every morning, I ____ tea before school. (drink)","drink",[],"«Every morning» әдетті білдіреді, сондықтан «drink» қолданылады."),
+      input("Be quiet! The baby ____. (sleep)","is sleeping",["The baby is sleeping"],"«Be quiet!» әрекеттің дәл қазір болып жатқанын көрсетеді: «is sleeping».",[["is sleeping"]]),
+      input("My cousin usually ____ in Almaty, but this month she ____ with us. (live / stay)","lives; is staying",["lives is staying","lives but this month she is staying"],"«Usually» үшін «lives», уақытша «this month» үшін «is staying» қажет.",[["lives"],["is staying"]]),
+      input("____ you usually ____ your phone in class? (use)","Do; use",["do use","do you usually use"],"Әдет туралы сұрақ «Do you usually use…?» түрінде жасалады.",[["do"],["use"]]),
+      input("What ____ your parents ____ now? (do)","are; doing",["are doing","what are your parents doing now"],"«Now» үшін Present Continuous сұрағы «are … doing» болады.",[["are"],["doing"]]),
+      input("We ____ meat, so we never order it. (not like)","don’t like",["do not like"],"«Like» күйді білдіреді және Present Simple-де «don’t like» түрінде қолданылады."),
+      input("Today, our teacher ____ a black suit. (wear)","is wearing",["Our teacher is wearing","The teacher is wearing"],"«Today» уақытша қазіргі жағдайды білдіреді: «is wearing».",[["is wearing"]]),
+      input("My brother ____ to the gym three times a week. (go)","goes",[],"«Three times a week» әдетті білдіреді; brother үшін «goes» қажет."),
+      input("Look! It ____. Take your umbrella. (rain)","is raining",["It is raining","It’s raining"],"«Look!» қазіргі әрекетті білдіреді, сондықтан «is raining» қолданылады.",[["is raining"]]),
+      input("I usually ____ breakfast at home, but today I ____ it at school. (have / have)","have; am having",["have am having","usually have but today I am having"],"«Usually» үшін «have», ал «today» үшін «am having» қажет.",[["have"],["am having"]]),
+      input("Why ____ he ____ so fast today? (walk)","is; walking",["is walking","why is he walking"],"«Today» уақытша әрекетті білдіреді; сұрақ «is he walking» болады.",[["is"],["walking"]]),
+      input("My grandparents ____ us every Sunday. (visit)","visit",[],"«Every Sunday» тұрақты әдетті білдіреді, сондықтан «visit» қолданылады.")
+    ]},
+    {id:5,title:"Make the sentences negative",instruction:"Write the negative sentence. A complete sentence or the correct negative verb phrase is accepted.",kind:"input",items:[
+      input("She works in a bank.","She doesn’t work in a bank.",["She does not work in a bank.","doesn’t work","does not work"],"Үшінші жақтағы Present Simple болымсыз формасы «doesn’t + work» болады.",[["does not work"]]),
+      input("They are watching television now.","They aren’t watching television now.",["They are not watching television now.","aren’t watching","are not watching"],"Present Continuous болымсыз формасы «aren’t watching» болады.",[["are not watching"]]),
+      input("I go to bed late on weekdays.","I don’t go to bed late on weekdays.",["I do not go to bed late on weekdays.","don’t go","do not go"],"I бастауышымен Present Simple болымсыз формасы «don’t go» болады.",[["do not go"]]),
+      input("He is doing his homework at the moment.","He isn’t doing his homework at the moment.",["He is not doing his homework at the moment.","isn’t doing","is not doing"],"Present Continuous болымсыз формасы «isn’t doing» болады.",[["is not doing"]]),
+      input("We have lunch at school.","We don’t have lunch at school.",["We do not have lunch at school.","don’t have","do not have"],"We бастауышымен «don’t have» қолданылады.",[["do not have"]]),
+      input("My brother is wearing a hat today.","My brother isn’t wearing a hat today.",["My brother is not wearing a hat today.","isn’t wearing","is not wearing"],"Қазіргі уақыттағы болымсыз әрекет «isn’t wearing» болады.",[["is not wearing"]]),
+      input("Sara studies French every week.","Sara doesn’t study French every week.",["Sara does not study French every week.","doesn’t study","does not study"],"Doesn’t қолданылғанда негізгі етістік «study» түрінде қалады.",[["does not study"]]),
+      input("I am waiting for my teacher.","I am not waiting for my teacher.",["I’m not waiting for my teacher.","am not waiting"],"I бастауышымен болымсыз Present Continuous «am not waiting» болады.",[["am not waiting"]])
+    ]},
+    {id:6,title:"Make questions",instruction:"Put the words in the correct order. Punctuation and contractions do not affect grading.",kind:"input",items:[
+      input("you / usually / walk / to school?","Do you usually walk to school?",["do you walk to school usually","do you usually walk to school"],"Present Simple сұрағы «Do + you + usually + walk…?» ретімен жасалады."),
+      input("your brother / sleep / now?","Is your brother sleeping now?",["is your brother sleeping","is brother sleeping now"],"Present Continuous сұрағында «Is» бастауыштың алдына қойылып, «sleeping» қолданылады."),
+      input("Where / she / work?","Where does she work?",["where does she work"],"Үшінші жақтағы Present Simple сұрағы «Where does she work?» болады."),
+      input("What / they / do / at the moment?","What are they doing at the moment?",["what are they doing now","what are they doing"],"Қазіргі әрекет туралы сұрақ «What are they doing…?» түрінде жасалады."),
+      input("your parents / watch TV / every evening?","Do your parents watch TV every evening?",["do your parents watch television every evening","do your parents watch tv"],"Көпше бастауышпен Present Simple сұрағында «Do» қолданылады."),
+      input("Why / he / wear / a coat today?","Why is he wearing a coat today?",["why is he wearing a coat","why is he wearing coat today"],"Уақытша қазіргі әрекет туралы сұрақ «Why is he wearing…?» болады."),
+      input("What time / your lessons / start?","What time do your lessons start?",["what time do the lessons start","what time do your lessons start"],"Көпше «lessons» бастауышымен «do … start» қолданылады."),
+      input("the students / write / now?","Are the students writing now?",["are students writing now","are the students writing"],"Көпше бастауышпен Present Continuous сұрағы «Are … writing?» болады.")
+    ]},
+    {id:7,title:"Correct the mistakes",instruction:"Write the corrected sentence or only the corrected phrase.",kind:"input",items:[
+      input("He go to school by bus every day.","He goes to school by bus every day.",["goes","goes to school"],"He - үшінші жақ жекеше, сондықтан «goes» қажет.",[["goes"]]),
+      input("I am usually getting up at seven o’clock.","I usually get up at seven o’clock.",["usually get up","get up at seven"],"Тұрақты әдет Present Simple-де «usually get up» болады.",[["get up"]]),
+      input("They is playing football now.","They are playing football now.",["are playing","they’re playing"],"They бастауышымен «are playing» қолданылады.",[["are playing"]]),
+      input("Does she likes coffee?","Does she like coffee?",["does she like","like"],"Does қолданылғаннан кейін негізгі етістік «like» түрінде қалады."),
+      input("We don’t watching TV at the moment.","We aren’t watching TV at the moment.",["we are not watching tv","aren’t watching","are not watching"],"Present Continuous болымсыз формасы «aren’t watching» болады.",[["are not watching"]]),
+      input("Look! The cat sleeps on your bag.","Look! The cat is sleeping on your bag.",["is sleeping","the cat is sleeping"],"«Look!» қазіргі әрекетті білдіреді, сондықтан «is sleeping» қажет.",[["is sleeping"]]),
+      input("My parents are work now.","My parents are working now.",["are working","parents are working"],"Are сөзінен кейін етістіктің -ing формасы «working» қолданылады.",[["are working"]]),
+      input("He doesn’t wears trainers to school.","He doesn’t wear trainers to school.",["does not wear","doesn’t wear","wear"],"Doesn’t қолданылғаннан кейін негізгі етістік «wear» болады."),
+      input("What do you doing now?","What are you doing now?",["are you doing","what are you doing"],"Present Continuous сұрағында «are you doing» қолданылады.",[["are"],["doing"]]),
+      input("I am not understand this word.","I don’t understand this word.",["I do not understand this word.","don’t understand","do not understand"],"«Understand» әдетте Present Simple-де қолданылады: «don’t understand».",[["do not understand"]])
+    ]},
+    {id:8,title:"Translate into English",instruction:"Natural wording, contractions and meaningful shortened answers are accepted.",kind:"input",items:[
+      input("Мен күн сайын сағат жетіде тұрамын.","I get up at seven o’clock every day.",["I get up at 7 every day.","Every day I get up at seven.","get up at seven every day","get up at 7 every day","I wake up at seven every day"],"Күнделікті әдет Present Simple-де «get up … every day» түрінде беріледі.",[["get up","wake up"],["at seven","at 7"],["every day","daily"]]),
+      input("Қазір мен таңғы ас ішіп отырмын.","I am having breakfast now.",["I’m having breakfast now.","I am eating breakfast now.","am having breakfast now","having breakfast now"],"«Қазір» Present Continuous-ті қажет етеді: «am having breakfast now».",[["am having breakfast","am eating breakfast"],["now","at the moment","right now"]]),
+      input("Менің әпкем әдетте мектепке автобуспен барады.","My sister usually goes to school by bus.",["My older sister usually goes to school by bus.","My elder sister usually goes to school by bus.","sister usually goes to school by bus"],"«Әдетте» үшін Present Simple және sister бастауышымен «goes» қолданылады.",[["sister"],["usually"],["goes to school"],["by bus"]]),
+      input("Бүгін ол үйден жұмыс істеп жатыр.","Today she is working from home.",["She is working from home today.","She’s working at home today.","is working from home today"],"«Бүгін» уақытша әрекетті білдіреді: «is working from home».",[["is working"],["home"],["today"]]),
+      input("Сен қазір не істеп жатырсың?","What are you doing now?",["What are you doing at the moment?","what are you doing","are you doing now"],"Қазіргі әрекет туралы сұрақ «What are you doing now?» болады.",[["are you doing"],["what","now","at the moment"]]),
+      input("Әкең демалыс күндері жұмыс істей ме?","Does your father work at weekends?",["Does your father work on weekends?","Does your dad work at weekends?","does father work on weekends"],"Тұрақты кесте туралы сұрақ Present Simple-де «Does … work…?» болады.",[["does"],["father","dad"],["work"],["at weekends","on weekends"]]),
+      input("Біз кешке теледидар көрмейміз.","We don’t watch TV in the evening.",["We do not watch television in the evenings.","We don’t watch TV in the evenings.","don’t watch tv in the evening"],"Present Simple болымсыз формасы «don’t watch» болады.",[["do not watch"],["tv","television"],["in the evening","in the evenings"]]),
+      input("Балалар қазір аулада ойнап жүр ме?","Are the children playing in the yard now?",["Are the kids playing in the yard now?","Are the children playing outside now?","children playing in the yard now"],"Қазіргі әрекет туралы көпше сұрақ «Are the children playing…?» болады.",[["children","kids"],["playing"],["yard","outside","courtyard"],["now","at the moment"]]),
+      input("Мен бұл сұрақты түсінбеймін.","I don’t understand this question.",["I do not understand this question.","don’t understand this question"],"«Understand» күйді білдіреді және «don’t understand» түрінде Present Simple қолданылады.",[["do not understand"],["question"]]),
+      input("Қарашы! Жаңбыр жауып тұр.","Look! It is raining.",["Look! It’s raining.","It is raining.","is raining"],"Дәл қазір жауып тұрған жаңбыр Present Continuous-пен «is raining» болады.",[["is raining"]]),
+      input("Олар әдетте түскі асты бірге ішеді, бірақ бүгін мейрамханада тамақтанып отыр.","They usually have lunch together, but today they are eating in a restaurant.",["They usually eat lunch together, but today they’re eating at a restaurant.","usually have lunch together today are eating in a restaurant"],"Әдет үшін Present Simple, ал бүгінгі әрекет үшін Present Continuous қолданылады.",[["usually"],["have lunch","eat lunch"],["together"],["today"],["are eating"],["restaurant"]]),
+      input("Мұғалім қазір бізбен сөйлесіп тұрған жоқ.","The teacher isn’t talking to us now.",["The teacher is not talking to us now.","The teacher isn’t speaking to us now.","is not talking to us now"],"Қазіргі болымсыз әрекет «isn’t talking to us now» түрінде беріледі.",[["teacher"],["is not talking","is not speaking"],["to us"],["now","at the moment"]])
+    ]},
+    {id:9,title:"Complete the text",instruction:"Use the Present Simple or Present Continuous form of the verb in brackets.",kind:"input",items:[
+      input("Aida is a student. On weekdays, she (1) ____ (get up) at 7:00.","gets up",[],"Aida - үшінші жақ жекеше; күнделікті әдет үшін «gets up» қажет."),
+      input("She (2) ____ (have) breakfast with her family.","has",[],"Үшінші жақ жекеше Present Simple формасы «has» болады."),
+      input("She usually (3) ____ (walk) to school with her friend.","walks",[],"«Usually» және she бастауышы үшін «walks» қолданылады."),
+      input("Her lessons (4) ____ (start) at 8:30.","start",[],"Lessons - көпше, сондықтан «start» негізгі түрде қалады."),
+      input("Today is Saturday, so Aida (5) ____ (not go) to school.","isn’t going",["is not going"],"Бүгінгі уақытша жағдай Present Continuous болымсыз формасында «isn’t going» болады."),
+      input("She (6) ____ (sit) in a café with her cousin.","is sitting",[],"Қазіргі әрекет үшін «is sitting» қолданылады; sit сөзінде соңғы дауыссыз қосарланады."),
+      input("They (7) ____ (drink) hot chocolate.","are drinking",[],"They бастауышымен Present Continuous «are drinking» болады."),
+      input("They (8) ____ (talk) about their weekend plans.","are talking",[],"Қазіргі болып жатқан әрекет «are talking» түрінде беріледі."),
+      input("Aida usually (9) ____ (study) on Saturday morning.","studies",[],"Үшінші жақтағы Present Simple-де study сөзі «studies» болады."),
+      input("But today she (10) ____ (relax).","is relaxing",[],"«Today» уақытша қазіргі әрекетті білдіреді, сондықтан «is relaxing» қажет.")
+    ]}
+  ];
+
+  const form=document.getElementById("homeworkForm");
+  const root=document.getElementById("exerciseRoot");
+  const nav=document.getElementById("sectionNav");
+  const toast=document.getElementById("toast");
+  const total=exercises.reduce((sum,exercise)=>sum+exercise.items.length,0);
+  const storageKey="zamiPresentSimpleContinuousV1";
+  let state={values:{},name:"",writing:"",submitted:false,result:null,mode:null};
+  let toastTimer;
+  const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const norm=value=>String(value||"").toLowerCase()
+    .replace(/[’‘`´]/g,"'")
+    .replace(/\bi'm\b/g,"i am").replace(/\byou're\b/g,"you are").replace(/\bhe's\b/g,"he is").replace(/\bshe's\b/g,"she is")
+    .replace(/\bit's\b/g,"it is").replace(/\bwe're\b/g,"we are").replace(/\bthey're\b/g,"they are")
+    .replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not").replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not")
+    .replace(/\bcan't\b/g,"cannot").replace(/\bwon't\b/g,"will not")
+    .replace(/[?.!,;:()[\]{}"“”/\\|—–-]/g," ").replace(/\s+/g," ").trim();
+  const getMode=loc=>loc.protocol==="file:"||["localhost","127.0.0.1"].includes(loc.hostname)?"preview":"netlify";
+
+  function render(){
+    nav.innerHTML=exercises.map(exercise=>`<a href="#ex${exercise.id}" aria-label="Exercise ${exercise.id}">${exercise.id}</a>`).join("")+'<a href="#ex10" aria-label="Writing exercise">10</a>';
+    root.innerHTML=exercises.map(exercise=>`<section class="exercise auto-section" id="ex${exercise.id}">
+      <div class="exercise-head"><div class="exercise-number">${exercise.id}</div><div><h2>${esc(exercise.title)}</h2><p class="instruction">${esc(exercise.instruction)}</p></div></div>
+      <div class="question-list">${exercise.items.map((item,index)=>questionHtml(exercise,item,index)).join("")}</div>
+    </section>`).join("");
+  }
+  function questionHtml(exercise,item,index){
+    const name=`ex${exercise.id}_${index+1}`;
+    const control=exercise.kind==="choice"
+      ?`<div class="choice-row">${item.options.map((option,optionIndex)=>`<input class="answer" type="radio" id="${name}_${optionIndex}" name="${name}" value="${esc(option)}"><label for="${name}_${optionIndex}">${esc(option)}</label>`).join("")}</div>`
+      :`<input class="answer answer-input" name="${name}" autocomplete="off" autocapitalize="sentences" placeholder="Your answer">`;
+    return `<div class="question" data-exercise="${exercise.id}" data-index="${index}"><div><p class="prompt">${esc(item.prompt)}</p>${control}<div class="feedback"></div></div></div>`;
+  }
+  render();
+  const questions=[...document.querySelectorAll(".question")];
+  const answerControls=[...document.querySelectorAll(".answer")];
+  const itemFor=question=>{const exercise=exercises.find(item=>item.id===Number(question.dataset.exercise));return {exercise,item:exercise.items[Number(question.dataset.index)]}};
+  const nameFor=question=>question.querySelector(".answer").name;
+  const valueFor=question=>{
+    const radios=question.querySelectorAll('input[type="radio"]');
+    return radios.length?(question.querySelector('input[type="radio"]:checked')?.value||""):(question.querySelector(".answer")?.value||"");
+  };
+  function matchesGroup(value,group){
+    const variants=Array.isArray(group)?group:[group];
+    return variants.some(variant=>value.includes(norm(variant)));
+  }
+  function gradeItem(exercise,item,value){
+    const normalized=norm(value);
+    if(!normalized)return false;
+    if(exercise.kind==="choice")return normalized===norm(item.answer);
+    const accepted=[item.answer,...(item.alternatives||[])].map(norm);
+    if(accepted.includes(normalized))return true;
+    if(!item.must?.length)return false;
+    const expectedNegative=norm(item.answer).includes(" not ");
+    const valueNegative=normalized.includes(" not ");
+    if(expectedNegative!==valueNegative)return false;
+    return item.must.every(group=>matchesGroup(normalized,group));
+  }
+  function checkQuestion(question,reveal=true){
+    const {exercise,item}=itemFor(question);
+    const answer=valueFor(question);
+    const correct=gradeItem(exercise,item,answer);
+    if(reveal){
+      question.classList.remove("correct","incorrect");
+      question.classList.add(correct?"correct":"incorrect");
+      question.querySelector(".feedback").textContent=correct?"Correct.":`${answer.trim()?item.rule:"Жауап берілмеді."} Дұрыс жауап: «${item.answer}».`;
+    }
+    return {question:nameFor(question),prompt:item.prompt,answer,correct,correct_answer:item.answer,explanation:correct?"":item.rule};
+  }
+  function gradeAll(reveal=true){
+    const details=questions.map(question=>checkQuestion(question,reveal));
+    const correct=details.filter(item=>item.correct).length;
+    return {correct,incorrect:total-correct,total,percent:Math.round(correct/total*100),details};
+  }
+  function answeredCount(){return questions.filter(question=>norm(valueFor(question))).length}
+  function validName(){return form.elements.student_name.value.trim().split(/\s+/).filter(Boolean).length>=2}
+  function updateProgress(){
+    const answered=answeredCount();
+    const percent=Math.round(answered/total*100);
+    document.getElementById("progressPercent").textContent=`${percent}%`;
+    document.getElementById("progressFill").style.width=`${percent}%`;
+    document.getElementById("progressCaption").textContent=`${answered} of ${total} answers completed`;
+    const ready=answered===total&&validName()&&document.getElementById("writingAnswer").value.trim().length>0&&!state.submitted;
+    const button=document.getElementById("submitBtn");
+    button.disabled=!ready;
+    button.title=ready?"Ready for final submission":"Complete all answers, enter your first and last name, and finish the writing task.";
+  }
+  function updateWriting(){
+    const value=document.getElementById("writingAnswer").value.trim();
+    const words=value?value.split(/\s+/).filter(Boolean).length:0;
+    const sentences=value?value.split(/[.!?]+/).map(part=>part.trim()).filter(Boolean).length:0;
+    const sentenceLabel=document.getElementById("sentenceCount");
+    sentenceLabel.textContent=`${sentences} ${sentences===1?"sentence":"sentences"}`;
+    sentenceLabel.classList.toggle("counter-ok",sentences>=8&&sentences<=10);
+    document.getElementById("wordCount").textContent=`${words} ${words===1?"word":"words"}`;
+  }
+  function collectValues(){
+    const values={};
+    questions.forEach(question=>values[nameFor(question)]=valueFor(question));
+    return values;
+  }
+  function save(show=false){
+    state.values=collectValues();
+    state.name=form.elements.student_name.value;
+    state.writing=document.getElementById("writingAnswer").value;
+    try{localStorage.setItem(storageKey,JSON.stringify(state));if(show)notify("Draft saved on this device.");}
+    catch(_){if(show)notify("The draft could not be saved in this browser.");}
+  }
+  function restore(){
+    let saved=null;
+    try{saved=JSON.parse(localStorage.getItem(storageKey)||"null");}catch(_){}
+    if(!saved)return;
+    state={...state,...saved};
+    form.elements.student_name.value=state.name||"";
+    document.getElementById("writingAnswer").value=state.writing||"";
+    Object.entries(state.values||{}).forEach(([name,value])=>{
+      [...form.elements].filter(element=>element.name===name).forEach(element=>{
+        if(element.type==="radio")element.checked=element.value===value;else element.value=value;
+      });
+    });
+  }
+  function notify(message){
+    toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove("show"),3200);
+  }
+  function lockAll(){
+    document.querySelectorAll(".answer,#writingAnswer,[name='student_name']").forEach(element=>element.disabled=true);
+  }
+  function setHidden(result){
+    document.getElementById("scoreField").value=`${result.correct}/${total} (${result.percent}%)`;
+    document.getElementById("summaryField").value=`${result.percent}% - ${result.correct} correct, ${result.incorrect} incorrect`;
+    document.getElementById("resultsField").value=JSON.stringify(result.details);
+    document.getElementById("gradedAtField").value=new Date().toISOString();
+    document.getElementById("correctField").value=result.correct;
+    document.getElementById("incorrectField").value=result.incorrect;
+    document.getElementById("percentField").value=result.percent;
+  }
+  function showResult(result,mode,scroll=false){
+    lockAll();
+    questions.forEach(question=>checkQuestion(question,true));
+    document.getElementById("writingEditor").hidden=true;
+    document.getElementById("writingReviewStatus").classList.add("show");
+    const button=document.getElementById("submitBtn");
+    button.disabled=true;button.textContent=mode==="preview"?"Preview completed":"Homework submitted";
+    document.getElementById("scoreValue").textContent=`${result.percent}%`;
+    document.getElementById("scoreLabel").textContent=`${result.correct} correct · ${result.incorrect} incorrect · Writing: teacher review`;
+    document.getElementById("correctCount").textContent=result.correct;
+    document.getElementById("incorrectCount").textContent=result.incorrect;
+    document.getElementById("resultsPanel").classList.add("show");
+    document.getElementById("deliveryNote").textContent=mode==="preview"
+      ?"Local preview result. Nothing was sent to Netlify."
+      :mode==="netlify-failed"
+        ?"Your result is shown, but it was not sent to Netlify. Activate Netlify Forms before students use this page."
+        :mode==="netlify-pending"
+          ?"Your result is ready. Sending a copy to Netlify…"
+          :"Your answers are locked and the result has been sent to ZAMI.";
+    document.getElementById("progressPercent").textContent="Submitted";
+    document.getElementById("progressFill").style.width="100%";
+    document.getElementById("progressCaption").textContent=`${total} of ${total} answers completed`;
+    if(scroll)document.getElementById("resultsPanel").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  function payloadFor(result){
+    const payload={
+      "form-name":"zami-present-simple-continuous",
+      submission_type:"final_submission",
+      student_name:state.name,
+      score:`${result.correct}/${total} (${result.percent}%)`,
+      result_summary:`${result.percent}% - ${result.correct} correct, ${result.incorrect} incorrect`,
+      results_json:JSON.stringify(result.details),
+      graded_at:new Date().toISOString(),
+      correct_count:String(result.correct),
+      incorrect_count:String(result.incorrect),
+      final_score_percent:String(result.percent),
+      writing_status:"Teacher review required - not included in automatic score",
+      ex10_writing:state.writing
+    };
+    result.details.forEach(detail=>payload[detail.question]=detail.answer);
+    return payload;
+  }
+  async function sendToNetlify(result){
+    const response=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(payloadFor(result)).toString()});
+    if(!response.ok)throw new Error(`Submission failed (${response.status})`);
+  }
+  function selfTest(){
+    const failures=[];
+    if(total!==92)failures.push(`Expected 92 graded items, found ${total}`);
+    const ids=new Set();
+    exercises.forEach(exercise=>exercise.items.forEach((item,index)=>{
+      const id=`ex${exercise.id}_${index+1}`;
+      if(ids.has(id))failures.push(`${id}: duplicate id`);ids.add(id);
+      if(!gradeItem(exercise,item,item.answer))failures.push(`${id}: correct answer rejected`);
+      if(gradeItem(exercise,item,"__definitely_wrong_answer__"))failures.push(`${id}: invalid answer accepted`);
+      (item.alternatives||[]).forEach(answer=>{if(!gradeItem(exercise,item,answer))failures.push(`${id}: valid alternative rejected (${answer})`);});
+      if(exercise.kind==="choice")item.options.filter(option=>norm(option)!==norm(item.answer)).forEach(option=>{if(gradeItem(exercise,item,option))failures.push(`${id}: distractor accepted (${option})`);});
+    }));
+    if(norm("I'm going")!==norm("I am going"))failures.push("Contraction normalization failed");
+    if(norm("She isn't working")!==norm("She is not working"))failures.push("Negative contraction normalization failed");
+    if(getMode({protocol:"file:",hostname:""})!=="preview")failures.push("File preview mode failed");
+    if(getMode({protocol:"http:",hostname:"localhost"})!=="preview")failures.push("Localhost preview mode failed");
+    if(getMode({protocol:"https:",hostname:"zami-homework.netlify.app"})!=="netlify")failures.push("Netlify mode failed");
+    if(failures.length)console.error("ZAMI grading self-test failed",failures);
+    else console.info("ZAMI self-test passed: 92 keys, alternatives, contractions and distractors verified.");
+    return {ok:failures.length===0,failures};
+  }
+  async function submitHomework(event){
+    event.preventDefault();
+    if(state.submitted)return notify("This homework has already been submitted.");
+    updateProgress();
+    if(answeredCount()!==total)return notify("Complete all 92 graded answers first.");
+    if(!validName())return notify("Enter both your first and last name.");
+    if(!document.getElementById("writingAnswer").value.trim())return notify("Complete the writing task before submitting.");
+    if(!confirm("FINAL SUBMISSION: You have one attempt only. All answers will be graded and permanently locked. Submit now?"))return;
+    const health=selfTest();
+    if(!health.ok)return notify("Grading is temporarily unavailable. Please contact ZAMI.");
+    const result=gradeAll(true);
+    setHidden(result);
+    const target=getMode(location);
+    state.name=form.elements.student_name.value.trim();
+    state.writing=document.getElementById("writingAnswer").value;
+    state.values=collectValues();
+    state.submitted=true;state.result=result;state.mode=target==="preview"?"preview":"netlify-pending";
+    save(false);
+    showResult(result,state.mode,true);
+    if(target==="preview")return;
+    try{await sendToNetlify(result);state.mode="netlify";save(false);showResult(result,"netlify");}
+    catch(error){state.mode="netlify-failed";save(false);showResult(result,"netlify-failed");console.error(error);}
+  }
+
+  const health=selfTest();
+  restore();
+  if(!health.ok){document.getElementById("submitBtn").disabled=true;notify("Grading is temporarily unavailable. Please contact ZAMI.");}
+  if(state.submitted&&state.result)showResult(state.result,state.mode||getMode(location));
+  document.addEventListener("input",event=>{if(state.submitted)return;updateProgress();if(event.target.id==="writingAnswer")updateWriting();save(false);});
+  document.addEventListener("change",()=>{if(!state.submitted){updateProgress();save(false);}});
+  form.addEventListener("submit",submitHomework);
+  document.getElementById("saveBtn").addEventListener("click",()=>save(true));
+  document.getElementById("printBtn").addEventListener("click",()=>window.print());
+  updateProgress();updateWriting();
+})();
+</script>
+
+</body>
+</html>
